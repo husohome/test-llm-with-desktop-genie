@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  # Backend server
+  genie-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    container_name: genie-server
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - NODE_ENV=production
+    env_file:
+      - .env
+    restart: unless-stopped
+    networks:
+      - genie-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Electron app with X11 forwarding for Windows
+  genie-app:
+    build:
+      context: .
+      dockerfile: Dockerfile.app
+    container_name: genie-app
+    depends_on:
+      genie-server:
+        condition: service_healthy
+    environment:
+      - DISPLAY=${DISPLAY:-host.docker.internal:0}
+      - ELECTRON_DISABLE_SANDBOX=1
+      - API_URL=http://genie-server:3001
+    volumes:
+      # For Windows X11 forwarding
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    network_mode: host
+    stdin_open: true
+    tty: true
+
+  # Alternative: Web-based version for easier Windows access
+  genie-web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    container_name: genie-web
+    ports:
+      - "8080:80"
+    depends_on:
+      - genie-server
+    environment:
+      - API_URL=http://genie-server:3001
+    networks:
+      - genie-network
+
+networks:
+  genie-network:
+    driver: bridge

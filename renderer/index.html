@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desktop Genie</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="genie-container">
+        <div class="genie-header">
+            <div class="drag-handle">
+                <span class="title">🧞 Desktop Genie</span>
+            </div>
+            <div class="window-controls">
+                <button id="minimize-btn" title="Hide">_</button>
+                <button id="close-btn" title="Hide to tray">×</button>
+            </div>
+        </div>
+        
+        <div class="genie-lamp">
+            <div class="lamp-glow"></div>
+            <div class="genie-avatar">
+                <div class="genie-body">
+                    <div class="genie-face">
+                        <div class="eye left"></div>
+                        <div class="eye right"></div>
+                        <div class="mouth"></div>
+                    </div>
+                    <div class="genie-smoke"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-container">
+            <div id="chat-messages" class="chat-messages">
+                <div class="message genie-message">
+                    <div class="message-content">
+                        ✨ Greetings, master! I am your desktop genie. How may I assist you today?
+                    </div>
+                </div>
+            </div>
+            
+            <div class="input-container">
+                <input type="text" id="user-input" placeholder="Make a wish..." />
+                <button id="send-btn">🪄</button>
+            </div>
+        </div>
+        
+        <div class="magic-particles" id="magic-particles"></div>
+    </div>
+    
+    <script src="renderer.js"></script>
+</body>
+</html>

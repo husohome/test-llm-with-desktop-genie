@@ -1,0 +1,26 @@
+# Web version for easier Windows access
+FROM node:18-alpine AS builder
+
+WORKDIR /app
+
+# Copy and install dependencies
+COPY package*.json ./
+RUN npm ci
+
+# Copy source files
+COPY renderer ./renderer
+COPY web-adapter.js ./
+
+# Build web version
+RUN npm run build:web || echo "No web build script"
+
+# Nginx stage
+FROM nginx:alpine
+
+# Copy static files
+COPY --from=builder /app/renderer /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]

@@ -1,0 +1,24 @@
+{
+  "name": "desktop-genie",
+  "version": "1.0.0",
+  "description": "A magical genie that lives on your desktop",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "nodemon --exec electron . --watch *.js --watch renderer/*.js --watch renderer/*.html --watch renderer/*.css",
+    "server": "node server.js"
+  },
+  "keywords": ["desktop", "genie", "assistant", "claude"],
+  "author": "husohome <husohome98@gmail.com>",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "nodemon": "^3.0.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.20.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2"
+  }
+}
