@@ -13,6 +13,7 @@
                 <span class="title">🧞 Desktop Genie</span>
             </div>
             <div class="window-controls">
+                <button id="settings-btn" title="Settings">⚙</button>
                 <button id="minimize-btn" title="Hide">_</button>
                 <button id="close-btn" title="Hide to tray">×</button>
             </div>
@@ -50,6 +51,153 @@
         <div class="magic-particles" id="magic-particles"></div>
     </div>
     
+    <!-- Settings Panel -->
+    <div id="settings-panel" class="settings-panel">
+        <div class="settings-container">
+            <div class="settings-header">
+                <h2>🪄 Magical Settings</h2>
+                <button id="close-settings" class="close-settings">✕</button>
+            </div>
+            
+            <div class="settings-tabs">
+                <button class="tab-btn active" data-tab="providers">✨ Providers</button>
+                <button class="tab-btn" data-tab="prompts">📜 System Prompts</button>
+                <button class="tab-btn" data-tab="appearance">🎨 Appearance</button>
+                <button class="tab-btn" data-tab="advanced">⚗️ Advanced</button>
+            </div>
+            
+            <div class="settings-content">
+                <!-- Providers Tab -->
+                <div id="providers-tab" class="tab-content active">
+                    <div class="provider-selector">
+                        <h3>Choose Your Magical Source</h3>
+                        <div class="provider-cards" id="provider-cards">
+                            <!-- Provider cards will be dynamically added here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- System Prompts Tab -->
+                <div id="prompts-tab" class="tab-content">
+                    <div class="prompt-editor">
+                        <h3>Customize Your Genie's Personality</h3>
+                        <div class="prompt-presets">
+                            <label>Quick Presets:</label>
+                            <select id="prompt-preset">
+                                <option value="default">Default Genie</option>
+                                <option value="helpful">Helpful Assistant</option>
+                                <option value="creative">Creative Companion</option>
+                                <option value="technical">Technical Expert</option>
+                                <option value="friendly">Friendly Buddy</option>
+                            </select>
+                        </div>
+                        <textarea id="system-prompt" class="system-prompt-editor" placeholder="Enter your custom system prompt..."></textarea>
+                        <div class="prompt-actions">
+                            <button onclick="settingsManager.saveSystemPrompt()" class="magic-btn">Save Prompt</button>
+                            <button id="reset-prompt" class="magic-btn secondary">Reset to Default</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Appearance Tab -->
+                <div id="appearance-tab" class="tab-content">
+                    <div class="appearance-settings">
+                        <h3>Visual Enchantments</h3>
+                        
+                        <div class="setting-group">
+                            <label>Theme Color</label>
+                            <div class="color-picker">
+                                <button class="color-option active" data-theme="purple" style="background: linear-gradient(135deg, #667eea, #764ba2)"></button>
+                                <button class="color-option" data-theme="blue" style="background: linear-gradient(135deg, #2196F3, #1976D2)"></button>
+                                <button class="color-option" data-theme="green" style="background: linear-gradient(135deg, #4CAF50, #388E3C)"></button>
+                                <button class="color-option" data-theme="gold" style="background: linear-gradient(135deg, #FFD700, #FFA000)"></button>
+                                <button class="color-option" data-theme="pink" style="background: linear-gradient(135deg, #E91E63, #C2185B)"></button>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-group">
+                            <label>
+                                <input type="checkbox" id="particles-toggle" checked>
+                                <span>Enable Magic Particles</span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-group">
+                            <label>
+                                <input type="checkbox" id="animations-toggle" checked>
+                                <span>Enable Animations</span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-group">
+                            <label>Window Opacity</label>
+                            <input type="range" id="opacity-slider" min="50" max="100" value="100">
+                            <span id="opacity-value">100%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Advanced Tab -->
+                <div id="advanced-tab" class="tab-content">
+                    <div class="advanced-settings">
+                        <h3>Advanced Sorcery</h3>
+                        
+                        <div class="setting-group">
+                            <label>Temperature (Creativity)</label>
+                            <input type="range" id="temperature-slider" min="0" max="20" value="7">
+                            <span id="temperature-value">0.7</span>
+                        </div>
+                        
+                        <div class="setting-group">
+                            <label>Max Tokens (Response Length)</label>
+                            <input type="range" id="max-tokens-slider" min="100" max="4000" value="1000" step="100">
+                            <span id="max-tokens-value">1000</span>
+                        </div>
+                        
+                        <div class="setting-group">
+                            <label>API Endpoint (for custom/local providers)</label>
+                            <input type="text" id="custom-endpoint" class="magic-input" placeholder="http://localhost:11434">
+                        </div>
+                        
+                        <div class="config-actions">
+                            <button onclick="settingsManager.exportConfiguration()" class="magic-btn">📦 Export Config</button>
+                            <button onclick="settingsManager.importConfiguration()" class="magic-btn">📥 Import Config</button>
+                        </div>
+                        
+                        <div class="danger-zone">
+                            <h4>⚠️ Danger Zone</h4>
+                            <button id="reset-all" class="magic-btn danger">Reset All Settings</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="settings-footer">
+                <div class="connection-status" id="connection-status">
+                    <span class="status-indicator"></span>
+                    <span class="status-text">Not Connected</span>
+                </div>
+                <button id="test-connection" class="magic-btn">Test Connection</button>
+                <button id="save-settings" class="magic-btn primary">Save & Apply</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Configuration Modal -->
+    <div id="config-modal" class="config-modal">
+        <div class="modal-content">
+            <div id="config-content">
+                <!-- Dynamic content will be inserted here -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Load configuration first -->
+    <script src="config.js"></script>
+    <!-- Load UI State Manager -->
+    <script src="ui-state-manager.js"></script>
+    <!-- Then load application scripts -->
     <script src="renderer.js"></script>
+    <script src="settings.js"></script>
 </body>
 </html>

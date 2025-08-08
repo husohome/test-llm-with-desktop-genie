@@ -4,18 +4,29 @@ A versatile desktop application that provides a seamless interface for interacti
 
 ## Features
 
-- 🔌 **Universal LLM Support**: Connect to any LLM service (OpenAI, Anthropic, Google, local models, etc.)
+- 🔌 **Universal LLM Support**: Connect to 8+ LLM providers with runtime switching
 - 🪄 **Floating Desktop Widget**: Always-on-top genie character that stays visible on your desktop
 - 💾 **Smart Memory**: Persistent settings and API configurations - set once, use forever
-- 📋 **Export Options**: Save conversations to clipboard or Excel for documentation (coming soon)
-- ⚙️ **Custom System Prompts**: Direct control over system prompts for tailored AI behavior (coming soon)
-- 💬 **Conversation Management**: Maintains chat history with easy export capabilities
+- 📋 **Export/Import**: Save and share your configurations easily
+- ⚙️ **Custom System Prompts**: Per-provider system prompt configuration
+- 💬 **Conversation Management**: Maintains chat history with context
 - ✨ **Magical UI**: Animated genie with particle effects and smooth interactions
-- 🔐 **Secure API Storage**: Safely store and manage multiple API keys (coming soon)
+- 🔐 **Secure API Storage**: Encrypted storage for all API keys and credentials
 - 📍 **System Tray Support**: Easy access through system tray icon
 - 🎯 **Draggable Window**: Position your genie anywhere on screen
 - 🎨 **Beautiful Design**: Gradient UI with mystical theme and animations
 - 🖥️ **Cross-Platform**: Built with Electron for Windows, macOS, and Linux
+
+### Supported LLM Providers
+
+✅ **OpenAI** - GPT-4, GPT-3.5 (API & SDK)
+✅ **Anthropic Claude** - Opus, Sonnet, Haiku
+✅ **Google Gemini** - Pro, Flash, Ultra
+✅ **Ollama** - Local models (Llama, Mistral, etc.)
+✅ **Azure OpenAI** - Enterprise deployments
+✅ **Claude via Vertex AI** - Google Cloud integration
+✅ **Gemini via Vertex AI** - Google Cloud native
+✅ **Custom Endpoints** - Any OpenAI-compatible API
 
 ## Quick Start
 
@@ -38,18 +49,34 @@ cd desktop-genie
 npm install
 ```
 
-3. Configure your LLM service:
-   - On first launch, the app will prompt for API configuration
-   - Settings are automatically saved for future sessions
-   - Support for multiple LLM providers (configure in-app)
+3. Quick Setup Wizard (Recommended):
+```bash
+# Start the server
+npm run server
 
-#### Example `.env` file (optional):
+# In another terminal, run the setup wizard
+node quickstart.js
+```
+
+4. Or configure manually via the UI:
+   - Click the settings icon (⚙️) in the app
+   - Select your preferred LLM provider
+   - Enter API credentials
+   - Test connection and save
+
+#### Environment Variables (Optional)
+Create a `.env` file for default settings:
 ```env
-# Configure your preferred LLM service
-LLM_API_KEY=your_api_key_here
-LLM_PROVIDER=anthropic  # Options: anthropic, openai, google, custom
-LLM_ENDPOINT=https://api.anthropic.com  # For custom endpoints
+# Server port
 PORT=3001
+
+# Default provider (optional)
+DEFAULT_PROVIDER=anthropic
+
+# For quick testing (not recommended for production)
+ANTHROPIC_API_KEY=your_key_here
+OPENAI_API_KEY=your_key_here
+GEMINI_API_KEY=your_key_here
 ```
 
 ### Running the Application

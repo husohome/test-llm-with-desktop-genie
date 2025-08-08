@@ -8,7 +8,12 @@
     "dev": "nodemon --exec electron . --watch *.js --watch renderer/*.js --watch renderer/*.html --watch renderer/*.css",
     "server": "node server.js"
   },
-  "keywords": ["desktop", "genie", "assistant", "claude"],
+  "keywords": [
+    "desktop",
+    "genie",
+    "assistant",
+    "claude"
+  ],
   "author": "husohome <husohome98@gmail.com>",
   "license": "MIT",
   "devDependencies": {
@@ -17,8 +22,17 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.20.0",
+    "@azure/openai": "^2.0.0",
+    "@google-ai/generativelanguage": "^3.3.0",
+    "@google/generative-ai": "^0.5.0",
+    "@google-cloud/aiplatform": "^3.0.0",
+    "axios": "^1.11.0",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
-    "express": "^4.18.2"
+    "electron-store": "^10.1.0",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "ollama": "^0.5.17",
+    "openai": "^5.12.1"
   }
 }
